@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOOK INSIDE — 100 Animal Facts That Sound Fake — But Are 100% Real! VOLUME 2</title>
+<style>
+  body { margin:0; font-family: Georgia, serif; background:#FFF7E8; color:#1F2A44; text-align:center; }
+  header { background:#0E7C86; color:#fff; padding:18px 10px; }
+  header h1 { margin:0; font-size:1.35rem; }
+  header p { margin:6px 0 0; color:#FFD11A; font-weight:bold; }
+  #viewer { padding:16px 8px 4px; }
+  #stage { position:relative; display:inline-block; }
+  #page { max-width:92vw; max-height:74vh; border-radius:10px; box-shadow:0 4px 24px rgba(0,0,0,.25); display:block; }
+  .tap { position:absolute; top:0; height:100%; width:28%; cursor:pointer; }
+  #tapL { left:0; } #tapR { right:0; }
+  .nav { margin:12px 0 4px; }
+  button { background:#0E7C86; color:#fff; border:0; border-radius:999px; padding:10px 26px;
+           font-size:1rem; cursor:pointer; margin:0 6px; }
+  button:disabled { background:#9DB4E8; cursor:default; }
+  #count { font-weight:bold; }
+  footer { padding:14px 10px 22px; font-size:.9rem; color:#6E7079; }
+</style>
+</head>
+<body>
+<header>
+  <h1>100 Animal Facts That Sound Fake &mdash; But Are 100% Real! &mdash; VOLUME 2</h1>
+  <p>LOOK INSIDE — flip through free sample pages!</p>
+</header>
+<div id="viewer">
+  <div id="stage">
+    <img id="page" src="page-00.jpg" alt="Book page">
+    <div class="tap" id="tapL" onclick="step(-1)"></div>
+    <div class="tap" id="tapR" onclick="step(1)"></div>
+  </div>
+  <div class="nav">
+    <button id="prev" onclick="step(-1)">&#8592; Prev</button>
+    <span id="count"></span>
+    <button id="next" onclick="step(1)">Next &#8594;</button>
+  </div>
+</div>
+<footer>Sample pages only — the full book has 208 pages and 100 amazing animal stories!<br>
+ZAS Kids Books &middot; Prepared by Zulfiqar Ali Sajid</footer>
+<script>
+  var pages = ["page-00.jpg", "page-01.jpg", "page-02.jpg", "page-03.jpg", "page-04.jpg", "page-05.jpg", "page-06.jpg", "page-07.jpg", "page-08.jpg", "page-09.jpg", "page-10.jpg", "page-11.jpg"];
+  var i = 0;
+  function show() {
+    document.getElementById('page').src = pages[i];
+    document.getElementById('count').textContent = (i + 1) + ' / ' + pages.length;
+    document.getElementById('prev').disabled = (i === 0);
+    document.getElementById('next').disabled = (i === pages.length - 1);
+  }
+  function step(d) { i = Math.min(pages.length - 1, Math.max(0, i + d)); show(); }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  // preload neighbours only (full book is 208 pages)
+  function preload() { [i-1, i+1, i+2].forEach(function(k) {
+    if (k >= 0 && k < pages.length) { var im = new Image(); im.src = pages[k]; } }); }
+  var _show = show; show = function() { _show(); preload(); };
+  show();
+</script>
+</body>
+</html>
